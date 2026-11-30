@@ -290,7 +290,7 @@ data "aws_iam_policy_document" "boundary" {
 
 module "boundary" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-policy"
-  version = "6.8.2"
+  version = "6.11.1"
 
   name        = local.boundary_name
   path        = "/ct/"
@@ -472,7 +472,7 @@ data "aws_iam_policy_document" "project_read" {
 
 module "github_oidc_provider" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-oidc-provider"
-  version = "6.8.2"
+  version = "6.11.1"
 
   create = var.enable_github_oidc
   url    = "https://${local.github_oidc_host}"
@@ -906,7 +906,7 @@ locals {
 
 module "gh_apply_policy" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-policy"
-  version = "6.8.2"
+  version = "6.11.1"
 
   for_each = var.enable_github_oidc ? local.gh_apply_policies : {}
 
@@ -956,7 +956,7 @@ data "aws_iam_policy_document" "github_trust" {
 
 module "github_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role"
-  version = "6.8.2"
+  version = "6.11.1"
 
   for_each = var.enable_github_oidc ? local.github_roles : toset([])
 
@@ -1057,7 +1057,7 @@ data "aws_iam_policy_document" "demo_developer" {
 
 module "demo_developer_role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role"
-  version = "6.8.2"
+  version = "6.11.1"
 
   name                 = "${local.name_prefix}-demo-developer-${var.name_suffix}"
   use_name_prefix      = false
