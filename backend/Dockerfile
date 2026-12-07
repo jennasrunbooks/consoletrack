@@ -3,9 +3,9 @@
 # `docker buildx build --platform linux/arm64 backend/`; Compose builds it for the local machine.
 # Bases are pinned by version and multi-arch index digest; bump both together.
 
-FROM ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
-FROM python:3.12.15-slim-trixie@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704 AS build
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
 COPY --from=uv /uv /usr/local/bin/uv
 # The image's own Python, never a downloaded one; compiled bytecode, so the runtime user needn't
 # write any.
@@ -16,7 +16,7 @@ COPY pyproject.toml uv.lock ./
 # --locked fails if uv.lock is stale; dev tools (pytest, ruff, testcontainers) stay out.
 RUN uv sync --locked --no-dev --no-install-project
 
-FROM python:3.12.15-slim-trixie@sha256:a0f57064cbdcd6285fa45f51237ab0b35ea8ebaed06a1f5973e89e19dfb86704
+FROM python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
 # /run/consoletrack holds Compose's generated local secrets (app/compose_entrypoint.py); a named
 # volume mounted there starts with this ownership.
 RUN useradd --system --uid 10001 --user-group --no-create-home --home-dir /nonexistent consoletrack \
